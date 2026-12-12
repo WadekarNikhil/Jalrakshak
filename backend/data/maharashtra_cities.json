@@ -1,0 +1,108 @@
+{
+  "_about": "Extra Maharashtra cities for JALRAKSHAK. Areas are LOCALITIES, not official municipal wards. Points are approximate, hand-placed and spot-checked against OpenStreetMap; area_km2, runoff_c, low_lying and design_mmhr are ASSUMPTIONS for demonstration, not municipal data. Replace them with ward GeoJSON, land cover and drain data from each municipal corporation. tidal=false means no sea tide is applied. River flooding and dam releases are not modelled.",
+  "cities": [
+    {
+      "id": "thane", "city": "Thane", "city_mr": "ठाणे",
+      "assumed": true, "tidal": true, "tide_point": { "lat": 18.90, "lon": 72.70 },
+      "wards": [
+        {"id": "NAU", "name": "Naupada", "zone": "Thane City", "lat": 19.188, "lon": 72.97, "area_km2": 6, "runoff_c": 0.88, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Vandana bus depot"]},
+        {"id": "KOP", "name": "Kopri", "zone": "Thane City", "lat": 19.18, "lon": 72.978, "area_km2": 4, "runoff_c": 0.85, "design_mmhr": 25, "low_lying": true, "coastal": true, "hotspots": []},
+        {"id": "WAG", "name": "Wagle Estate", "zone": "Thane City", "lat": 19.192, "lon": 72.95, "area_km2": 8, "runoff_c": 0.85, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "VAR", "name": "Vartak Nagar", "zone": "Thane City", "lat": 19.213, "lon": 72.96, "area_km2": 9, "runoff_c": 0.78, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "MAJ", "name": "Majiwada", "zone": "Thane City", "lat": 19.216, "lon": 72.981, "area_km2": 12, "runoff_c": 0.75, "design_mmhr": 25, "low_lying": false, "coastal": true, "hotspots": []},
+        {"id": "GHO", "name": "Kasarvadavali / Ghodbunder Road", "zone": "Ghodbunder", "lat": 19.266, "lon": 72.967, "area_km2": 25, "runoff_c": 0.6, "design_mmhr": 25, "low_lying": false, "coastal": true, "hotspots": []},
+        {"id": "KAL", "name": "Kalwa", "zone": "East of creek", "lat": 19.196, "lon": 72.997, "area_km2": 10, "runoff_c": 0.8, "design_mmhr": 25, "low_lying": true, "coastal": true, "hotspots": []},
+        {"id": "MUM", "name": "Mumbra", "zone": "East of creek", "lat": 19.177, "lon": 73.022, "area_km2": 12, "runoff_c": 0.78, "design_mmhr": 25, "low_lying": false, "coastal": true, "hotspots": []},
+        {"id": "DIV", "name": "Diva", "zone": "East of creek", "lat": 19.188, "lon": 73.043, "area_km2": 10, "runoff_c": 0.72, "design_mmhr": 25, "low_lying": true, "coastal": true, "hotspots": []}
+      ]
+    },
+    {
+      "id": "navi-mumbai", "city": "Navi Mumbai", "city_mr": "नवी मुंबई",
+      "assumed": true, "tidal": true, "tide_point": { "lat": 18.90, "lon": 72.70 },
+      "wards": [
+        {"id": "AIR", "name": "Airoli", "zone": "North", "lat": 19.157, "lon": 72.999, "area_km2": 12, "runoff_c": 0.75, "design_mmhr": 50, "low_lying": false, "coastal": true, "hotspots": []},
+        {"id": "GHA", "name": "Ghansoli", "zone": "North", "lat": 19.125, "lon": 72.999, "area_km2": 11, "runoff_c": 0.75, "design_mmhr": 50, "low_lying": false, "coastal": true, "hotspots": []},
+        {"id": "KOP", "name": "Kopar Khairane", "zone": "North", "lat": 19.103, "lon": 73.003, "area_km2": 9, "runoff_c": 0.82, "design_mmhr": 50, "low_lying": true, "coastal": true, "hotspots": []},
+        {"id": "VAS", "name": "Vashi", "zone": "Central", "lat": 19.076, "lon": 72.998, "area_km2": 9, "runoff_c": 0.82, "design_mmhr": 50, "low_lying": true, "coastal": true, "hotspots": []},
+        {"id": "TUR", "name": "Turbhe", "zone": "Central", "lat": 19.075, "lon": 73.018, "area_km2": 14, "runoff_c": 0.8, "design_mmhr": 50, "low_lying": true, "coastal": false, "hotspots": ["APMC market"]},
+        {"id": "SAN", "name": "Sanpada", "zone": "Central", "lat": 19.062, "lon": 73.01, "area_km2": 5, "runoff_c": 0.8, "design_mmhr": 50, "low_lying": true, "coastal": true, "hotspots": []},
+        {"id": "NER", "name": "Nerul", "zone": "South", "lat": 19.034, "lon": 73.017, "area_km2": 16, "runoff_c": 0.72, "design_mmhr": 50, "low_lying": false, "coastal": true, "hotspots": []},
+        {"id": "BEL", "name": "CBD Belapur", "zone": "South", "lat": 19.019, "lon": 73.039, "area_km2": 14, "runoff_c": 0.7, "design_mmhr": 50, "low_lying": true, "coastal": true, "hotspots": ["Belapur sector 4-6"]}
+      ]
+    },
+    {
+      "id": "pune", "city": "Pune", "city_mr": "पुणे",
+      "assumed": true, "tidal": false, "tide_point": null,
+      "wards": [
+        {"id": "SHI", "name": "Shivajinagar / Deccan", "zone": "Central", "lat": 18.531, "lon": 73.847, "area_km2": 12, "runoff_c": 0.82, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Bhide Bridge", "Patil Estate"]},
+        {"id": "PET", "name": "Old City (Peths)", "zone": "Central", "lat": 18.514, "lon": 73.856, "area_km2": 7, "runoff_c": 0.92, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "SIN", "name": "Sinhagad Road", "zone": "South-West", "lat": 18.476, "lon": 73.823, "area_km2": 16, "runoff_c": 0.75, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Ekta Nagari", "Vitthalwadi"]},
+        {"id": "KAT", "name": "Katraj / Dhankawadi", "zone": "South", "lat": 18.458, "lon": 73.857, "area_km2": 20, "runoff_c": 0.72, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "SAH", "name": "Sahakar Nagar / Parvati", "zone": "South", "lat": 18.487, "lon": 73.85, "area_km2": 9, "runoff_c": 0.8, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Dandekar Bridge", "Aranyeshwar"]},
+        {"id": "KOT", "name": "Kothrud", "zone": "West", "lat": 18.507, "lon": 73.807, "area_km2": 18, "runoff_c": 0.75, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "AUN", "name": "Aundh / Baner", "zone": "North-West", "lat": 18.559, "lon": 73.8, "area_km2": 25, "runoff_c": 0.7, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "YER", "name": "Yerawada", "zone": "North-East", "lat": 18.556, "lon": 73.888, "area_km2": 14, "runoff_c": 0.78, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": []},
+        {"id": "KHA", "name": "Kharadi / Wadgaon Sheri", "zone": "North-East", "lat": 18.551, "lon": 73.935, "area_km2": 20, "runoff_c": 0.74, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "HAD", "name": "Hadapsar", "zone": "East", "lat": 18.502, "lon": 73.927, "area_km2": 28, "runoff_c": 0.74, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []}
+      ]
+    },
+    {
+      "id": "nashik", "city": "Nashik", "city_mr": "नाशिक",
+      "assumed": true, "tidal": false, "tide_point": null,
+      "wards": [
+        {"id": "OLD", "name": "Old Nashik / Saraf Bazaar", "zone": "Central", "lat": 19.999, "lon": 73.789, "area_km2": 7, "runoff_c": 0.9, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Saraf Bazaar"]},
+        {"id": "PAN", "name": "Panchavati", "zone": "East", "lat": 20.008, "lon": 73.798, "area_km2": 20, "runoff_c": 0.75, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Ramkund", "Goda Ghat"]},
+        {"id": "GAN", "name": "Gangapur Road", "zone": "West", "lat": 20.012, "lon": 73.758, "area_km2": 18, "runoff_c": 0.68, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "SAT", "name": "Satpur", "zone": "West", "lat": 19.998, "lon": 73.736, "area_km2": 28, "runoff_c": 0.72, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "CID", "name": "CIDCO", "zone": "South-West", "lat": 19.97, "lon": 73.763, "area_km2": 16, "runoff_c": 0.8, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "IND", "name": "Indira Nagar", "zone": "South", "lat": 19.969, "lon": 73.787, "area_km2": 14, "runoff_c": 0.74, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "DWA", "name": "Dwarka", "zone": "Central", "lat": 19.99, "lon": 73.8, "area_km2": 8, "runoff_c": 0.84, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "ROA", "name": "Nashik Road", "zone": "South-East", "lat": 19.95, "lon": 73.838, "area_km2": 32, "runoff_c": 0.72, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []}
+      ]
+    },
+    {
+      "id": "nagpur", "city": "Nagpur", "city_mr": "नागपूर",
+      "assumed": true, "tidal": false, "tide_point": null,
+      "wards": [
+        {"id": "DHA", "name": "Dharampeth / Ambazari", "zone": "West", "lat": 21.139, "lon": 79.06, "area_km2": 18, "runoff_c": 0.74, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Ambazari Layout", "Corporation Colony"]},
+        {"id": "SIT", "name": "Sitabuldi", "zone": "Central", "lat": 21.145, "lon": 79.083, "area_km2": 7, "runoff_c": 0.88, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Jhansi Rani Square"]},
+        {"id": "MAH", "name": "Mahal", "zone": "Central", "lat": 21.145, "lon": 79.103, "area_km2": 8, "runoff_c": 0.9, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": []},
+        {"id": "SAD", "name": "Sadar / Civil Lines", "zone": "North", "lat": 21.163, "lon": 79.078, "area_km2": 14, "runoff_c": 0.68, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "IND", "name": "Indora", "zone": "North", "lat": 21.172, "lon": 79.095, "area_km2": 18, "runoff_c": 0.8, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "LAK", "name": "Lakadganj / Itwari", "zone": "East", "lat": 21.152, "lon": 79.122, "area_km2": 12, "runoff_c": 0.88, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "PAR", "name": "Pardi", "zone": "East", "lat": 21.15, "lon": 79.155, "area_km2": 22, "runoff_c": 0.7, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": []},
+        {"id": "HAN", "name": "Hanuman Nagar", "zone": "South", "lat": 21.125, "lon": 79.1, "area_km2": 13, "runoff_c": 0.82, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "NAR", "name": "Narendra Nagar", "zone": "South", "lat": 21.104, "lon": 79.08, "area_km2": 15, "runoff_c": 0.76, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Narendra Nagar underpass"]},
+        {"id": "TRI", "name": "Trimurti Nagar", "zone": "South-West", "lat": 21.115, "lon": 79.048, "area_km2": 16, "runoff_c": 0.74, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []}
+      ]
+    },
+    {
+      "id": "kolhapur", "city": "Kolhapur", "city_mr": "कोल्हापूर",
+      "assumed": true, "tidal": false, "tide_point": null,
+      "wards": [
+        {"id": "SHP", "name": "Shahupuri", "zone": "Central", "lat": 16.705, "lon": 74.237, "area_km2": 5, "runoff_c": 0.88, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Venus Corner"]},
+        {"id": "SHW", "name": "Shivaji Peth", "zone": "Old City", "lat": 16.692, "lon": 74.22, "area_km2": 5, "runoff_c": 0.88, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "DUD", "name": "Dudhali", "zone": "West", "lat": 16.697, "lon": 74.214, "area_km2": 4, "runoff_c": 0.75, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": ["Dudhali"]},
+        {"id": "NAG", "name": "Nagala Park", "zone": "North", "lat": 16.715, "lon": 74.234, "area_km2": 6, "runoff_c": 0.76, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": []},
+        {"id": "KAS", "name": "Kasaba Bawada", "zone": "North", "lat": 16.737, "lon": 74.232, "area_km2": 12, "runoff_c": 0.6, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": []},
+        {"id": "RAJ", "name": "Rajarampuri", "zone": "East", "lat": 16.698, "lon": 74.245, "area_km2": 6, "runoff_c": 0.85, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "UDY", "name": "Udyam Nagar", "zone": "South", "lat": 16.688, "lon": 74.238, "area_km2": 5, "runoff_c": 0.84, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "PHU", "name": "Phulewadi", "zone": "West", "lat": 16.689, "lon": 74.195, "area_km2": 8, "runoff_c": 0.64, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []}
+      ]
+    },
+    {
+      "id": "sambhajinagar", "city": "Chhatrapati Sambhajinagar (Aurangabad)", "city_mr": "छत्रपती संभाजीनगर (औरंगाबाद)",
+      "assumed": true, "tidal": false, "tide_point": null,
+      "wards": [
+        {"id": "AUR", "name": "Aurangpura / City Chowk", "zone": "Old City", "lat": 19.883, "lon": 75.325, "area_km2": 8, "runoff_c": 0.9, "design_mmhr": 25, "low_lying": true, "coastal": false, "hotspots": []},
+        {"id": "CAN", "name": "Cantonment", "zone": "West", "lat": 19.885, "lon": 75.305, "area_km2": 12, "runoff_c": 0.58, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "STN", "name": "Railway Station area", "zone": "South-West", "lat": 19.861, "lon": 75.311, "area_km2": 9, "runoff_c": 0.82, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "GAR", "name": "Garkheda", "zone": "South", "lat": 19.861, "lon": 75.346, "area_km2": 12, "runoff_c": 0.8, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "CID", "name": "CIDCO", "zone": "East", "lat": 19.879, "lon": 75.364, "area_km2": 18, "runoff_c": 0.8, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "HAR", "name": "Harsul", "zone": "North", "lat": 19.918, "lon": 75.345, "area_km2": 16, "runoff_c": 0.62, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "CHI", "name": "Chikalthana", "zone": "East", "lat": 19.868, "lon": 75.4, "area_km2": 22, "runoff_c": 0.7, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []},
+        {"id": "SAT", "name": "Satara", "zone": "South", "lat": 19.838, "lon": 75.32, "area_km2": 20, "runoff_c": 0.58, "design_mmhr": 25, "low_lying": false, "coastal": false, "hotspots": []}
+      ]
+    }
+  ]
+}

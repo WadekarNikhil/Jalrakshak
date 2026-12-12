@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JALRAKSHAK | Urban Flood Risk, Maharashtra</title>
+  <script>
+    // Set the theme before anything is drawn, so a dark page never flashes white.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("jal_theme"); } catch (e) { /* storage blocked */ }
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 C16 3 6 15 6 21 a10 10 0 0 0 20 0 C26 15 16 3 16 3z" fill="#1f6fd1"/><path d="M9 22 q3.5-3 7 0 t7 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <h1 data-i18n="title">JALRAKSHAK</h1>
+        <p class="subtitle" id="subtitle">Urban flood &amp; drainage risk</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="search">
+        <input type="search" id="citySearch" autocomplete="off" maxlength="60" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list"
+               data-i18n-ph="search_ph" placeholder="Search any city in Maharashtra" />
+        <ul id="searchResults" role="listbox" hidden></ul>
+      </div>
+      <label class="city-pick">
+        <span data-i18n="city_label">City</span>
+        <select id="citySelect"><option value="mumbai">Mumbai</option></select>
+      </label>
+      <div class="flags">
+        <span id="statusPill" class="pill" role="status">…</span>
+        <span id="usagePill" class="pill usage" hidden></span>
+      </div>
+      <button id="themeBtn" class="btn ghost" type="button">☾ Dark</button>
+      <button id="langBtn" class="btn ghost" type="button">मराठी</button>
+    </div>
+  </header>
+
+  <div id="warning" class="warning" hidden></div>
+
+  <main class="layout">
+    <!-- LEFT: controls + city summary -->
+    <aside class="panel left">
+      <section>
+        <h2 data-i18n="data">Data</h2>
+        <div class="segmented" role="group" id="modeGroup">
+          <button type="button" data-mode="live" class="active" data-i18n="live">Live</button>
+          <button type="button" data-mode="demo" data-i18n="demo">Demo storm</button>
+          <button type="button" data-mode="replay" data-i18n="replay">Replay date</button>
+        </div>
+        <div id="replayRow" class="row" hidden>
+          <input type="date" id="replayDate" value="2005-07-26" min="1940-01-01" />
+          <button id="replayGo" class="btn" type="button" data-i18n="load">Load</button>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-i18n="lookahead">Look ahead</h2>
+        <select id="horizon">
+          <option value="now" data-i18n="h_now">This hour</option>
+          <option value="3h" selected data-i18n="h_3h">Next 3 hours (peak)</option>
+          <option value="24h" data-i18n="h_24h">Next 24 hours (peak)</option>
+        </select>
+      </section>
+
+      <section>
+        <h2 data-i18n="whatif">What-if simulation</h2>
+        <label class="slider">
+          <span><span data-i18n="blockage">Drain blockage</span> <b id="blockageVal">20%</b></span>
+          <input type="range" id="blockage" min="0" max="80" step="5" value="20" />
+        </label>
+        <label class="slider">
+          <span><span data-i18n="green">Concrete turned green</span> <b id="greenVal">0%</b></span>
+          <input type="range" id="green" min="0" max="60" step="5" value="0" />
+        </label>
+        <label class="slider">
+          <span><span data-i18n="simrain">Simulate rain</span> <b id="rainVal">off</b></span>
+          <input type="range" id="rain" min="0" max="120" step="5" value="0" />
+        </label>
+        <div class="field" id="tideField">
+          <span data-i18n="tide">Tide</span>
+          <div class="segmented small" role="group" id="tideGroup">
+            <button type="button" data-tide="auto" class="active" data-i18n="auto">Auto</button>
+            <button type="button" data-tide="high" data-i18n="high">High</button>
+            <button type="button" data-tide="low" data-i18n="low">Low</button>
+          </div>
+        </div>
+        <button id="resetBtn" class="btn ghost full" type="button" data-i18n="reset">Reset</button>
+      </section>
+
+      <section>
+        <h2 data-i18n="city">City status</h2>
+        <div class="tiles">
+          <div class="tile" data-level="high"><span class="tile-icon">▲</span><b id="cntHigh">–</b><span data-i18n="level_high">High</span></div>
+          <div class="tile" data-level="medium"><span class="tile-icon">!</span><b id="cntMedium">–</b><span data-i18n="level_medium">Medium</span></div>
+          <div class="tile" data-level="low"><span class="tile-icon">✓</span><b id="cntLow">–</b><span data-i18n="level_low">Low</span></div>
+        </div>
+        <dl class="facts">
+          <dt data-i18n="maxrain">Max rain</dt><dd id="maxRain">–</dd>
+          <dt id="tideNowLabel" data-i18n="tide_now">Tide level</dt><dd id="tideNow">–</dd>
+          <dt data-i18n="source">Source</dt><dd id="source">–</dd>
+        </dl>
+        <p id="cityNote" class="note" hidden></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="compare">Compare cities</h2>
+        <p class="muted small" data-i18n="compare_hint">Worst area and highest rain in each city. Click to open.</p>
+        <ul id="overview" class="overview"></ul>
+      </section>
+
+      <details class="how">
+        <summary data-i18n="how">How it works</summary>
+        <ol>
+          <li><b>Rain Gauge</b>: hourly rainfall per area from Open-Meteo (mm/hr).</li>
+          <li><b>Runoff Model</b>: Rational Method <code>Q = C × i × A / 360</code>.</li>
+          <li><b>Drainage Capacity</b>: <code>C × design intensity × A / 360</code>, reduced by blockage and, in coastal cities, high tide.</li>
+          <li><b>Risk Indicator</b>: load = runoff ÷ capacity (×1.2 in low-lying areas). &lt;0.7 Low, 0.7–1 Medium, ≥1 High.</li>
+          <li><b>Action Solutions</b>: rules based on the numbers above.</li>
+        </ol>
+      </details>
+      <p class="disclaimer" data-i18n="disclaimer">Decision-support estimate, not an official warning. Follow IMD, municipal corporation and SACHET alerts.</p>
+    </aside>
+
+    <!-- CENTER: map + time slider -->
+    <section class="center">
+      <div id="map" aria-label="Map of city areas coloured by flood risk"></div>
+      <div class="timebar">
+        <button id="playBtn" class="btn round" type="button" aria-label="Play">▶</button>
+        <input type="range" id="offset" min="-24" max="47" step="1" value="0" aria-label="Time" />
+        <div class="timelabel"><span data-i18n="time">Time</span>: <b id="timeLabel">–</b></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: ward detail + ranking -->
+    <aside class="panel right">
+      <section id="detail">
+        <p class="muted" data-i18n="select_ward">Click an area on the map</p>
+      </section>
+      <section>
+        <h2 data-i18n="ranking">All areas by risk</h2>
+        <ul id="ranking" class="ranking"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/chartjs/chart.umd.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
